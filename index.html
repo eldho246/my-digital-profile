@@ -117,17 +117,42 @@
   @keyframes ring{0%,100%{opacity:.15}50%{opacity:1}}
   @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(55,98,228,.55)}100%{box-shadow:0 0 0 14px rgba(55,98,228,0)}}
 
-  /* ---- opening animations ---- */
-  .word{display:inline-block;animation:word .7s cubic-bezier(.2,.8,.2,1) both}
-  .animate .role{animation:word .7s ease .75s both}
-  .animate .company{animation:spread .9s ease 1s both}
-  .company::after{content:"";display:block;width:56px;height:2px;margin:8px auto 0;border-radius:2px;background:var(--accent)}
-  .animate .company::after{animation:grow .7s ease 1.6s both}
-  @keyframes word{from{opacity:0;transform:translateY(16px)}}
-  @keyframes spread{from{opacity:0;letter-spacing:7px}}
-  @keyframes grow{from{width:0}}
   @media (prefers-reduced-motion:reduce){.hub .flow{display:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  .company::after{content:"";display:block;width:56px;height:2px;margin:8px auto 0;border-radius:2px;background:var(--accent)}
+
+  /* ---- faint digital marketing and AI animation behind your name ---- */
+  .hero{position:relative;overflow:hidden}
+  .hero > *{position:relative;z-index:1}
+  .hero > .backdrop{position:absolute;z-index:0;left:0;top:0;width:100%;height:440px;opacity:.05;color:var(--accent);pointer-events:none;
+    fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .backdrop text{fill:currentColor;stroke:none;font-size:14px;font-weight:800;letter-spacing:1px}
+  .backdrop .float{animation:float 6s ease-in-out infinite alternate}
+  .backdrop .net{stroke-width:1;stroke-dasharray:4 6;animation:march 2s linear infinite}
+  .backdrop .graph{stroke-width:2.5;stroke-dasharray:1 2;animation:graph 5s ease-in-out infinite}
+  @keyframes float{to{transform:translate(5px,-12px)}}
+  @keyframes march{to{stroke-dashoffset:-20}}
+  @keyframes graph{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+
+  /* ---- opening: big photo first, then zoom out ---- */
+  .intro{position:fixed;inset:0;z-index:100;cursor:pointer}
+  .intro .veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0,#eaf0fc 55%,#dbe6fb 100%);transition:opacity .4s ease}
+  .intro .big{position:absolute;left:50%;top:45%;border-radius:28%;overflow:hidden;border:6px solid #fff;
+    background:linear-gradient(135deg,#f0f5ff,#dce8fd);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;
+    font-weight:800;box-shadow:0 30px 70px rgba(55,98,228,.3);animation:pop .35s cubic-bezier(.2,.9,.3,1.2) both;
+    transition:all .45s cubic-bezier(.7,0,.2,1)}
+  .intro .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .intro .halo{position:absolute;left:50%;top:45%;border:1.5px solid var(--accent);border-radius:30%;opacity:0;animation:halo .8s ease-out .15s 2}
+  .intro.leave .veil,.intro.leave .halo{opacity:0;animation:none}
+  @keyframes pop{from{opacity:0;transform:scale(.7)}}
+  @keyframes halo{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+
+  /* details appear one by one after the photo lands */
+  .step{transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
+  .waiting .step{opacity:0;translate:0 18px;transition:none}
+  .waiting #avatar{opacity:0}
+  html.lock,html.lock body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -267,7 +292,8 @@ const FEATURES = {
   qrCode: true,
   meetingBooking: true,
   serviceAnimations: true,
-  openingAnimations: true,
+  introZoom: true,
+  backgroundArt: true,
   callerAnimation: true
 };
 
@@ -404,19 +430,8 @@ function animateOnScroll(elements){
   elements.forEach(e => watcher.observe(e));
 }
 
-function openingAnimation(){
-  document.querySelector(".hero").classList.add("animate");
-  const words = PROFILE.name.split(" ").map((word, i) => {
-    const span = document.createElement("span");
-    span.className = "word"; span.textContent = word;
-    span.style.animationDelay = (.35 + i * .18) + "s";
-    return span;
-  });
-  $("name").replaceChildren(...words.flatMap((w, i) => i ? [" ", w] : [w]));
-}
-
 // A line art person walks in, picks up a phone and calls
-function callerAnimation(){
+function callerAnimation(wait){
   const button = $("actions").querySelector(".btn.primary");
   if (!F.call || !PROFILE.phone || !button) return;
   const box = document.createElement("div");
@@ -435,9 +450,89 @@ function callerAnimation(){
   const finish = () => { box.className = "caller go talk"; button.classList.add("ringing"); };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
 
-  setTimeout(() => box.classList.add("go", "walk"), 900);                        // walk in
-  setTimeout(() => { box.classList.remove("walk"); box.classList.add("pick"); }, 3300);  // bend down
-  setTimeout(() => { box.classList.remove("pick"); finish(); }, 4000);          // call
+  setTimeout(() => box.classList.add("go", "walk"), wait + 900);                 // walk in
+  setTimeout(() => { box.classList.remove("walk"); box.classList.add("pick"); }, wait + 3300);  // bend down
+  setTimeout(() => { box.classList.remove("pick"); finish(); }, wait + 4000);          // call
+}
+
+// Digital marketing and AI drawings behind your name
+function backdrop(){
+  const icon = (x, y, art, size, delay) => '<g class="float" style="animation-delay:-' + delay + 's">' +
+    '<path transform="translate(' + x + ' ' + y + ') scale(' + size + ')" vector-effect="non-scaling-stroke" d="' + art + '"/></g>';
+  const word = (x, y, text, delay) => '<g class="float" style="animation-delay:-' + delay + 's"><text x="' + x + '" y="' + y + '">' + text + '</text></g>';
+  const target = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 12l8-8";
+  const search = "M10 4a6 6 0 1 0 0 12a6 6 0 1 0 0-12M15 15l6 6";
+  const heart = "M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3.500-2 6.500-9 11.500z";
+  const hash = "M9 4L7 20M17 4l-2 16M4 9h17M3 15h17";
+
+  $("name").closest(".hero").insertAdjacentHTML("afterbegin",
+    '<svg class="backdrop" viewBox="0 0 360 440" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' +
+    '<path class="net" d="M38 50L92 112L40 190L76 262M322 46L272 118L326 196L288 270M92 112L272 118M40 190L18 330M326 196L342 330"/>' +
+    icon(22, 30, ART.mega, 1.500, 0) + icon(304, 28, ART.ai, 1.500, 2) +
+    icon(78, 98, hash, 1.100, 4) + icon(260, 104, ART.bot, 1.200, 1) +
+    icon(24, 176, ART.social, 1.300, 3) + icon(310, 182, target, 1.300, 5) +
+    icon(62, 250, heart, 1.100, 2) + icon(276, 258, search, 1.100, 4) +
+    icon(10, 318, ART.chart, 1.300, 1) + icon(322, 320, ART.auto, 1.200, 3) +
+    word(78, 52, "SEO", 1) + word(258, 58, "AI", 3) + word(16, 126, "ADS", 5) + word(318, 130, "ROI", 2) +
+    '<path class="graph" pathLength="1" d="M8 436L60 418L104 426L160 398L208 408L262 380L300 390L352 358"/></svg>');
+}
+
+// Shows your photo large, then zooms out into its place
+function introZoom(done){
+  const root = document.documentElement, avatar = $("avatar");
+  history.scrollRestoration = "manual";
+  scrollTo(0, 0);
+  document.querySelectorAll(".rise").forEach(e => e.classList.remove("rise"));
+
+  // the order things appear in (seconds after the photo lands)
+  const order = [[".eyebrow", 0], ["#name", .15], ["#designation", .55], ["#company", .95], ["#bio", 1.5],
+                 ["#actions", 1.9], ["#contactBox", 2.3], [".top", 0], [".extra", 2.3]];
+  const steps = order.map(([selector, delay]) => {
+    const el = document.querySelector(selector);
+    el.classList.add("step"); el.style.transitionDelay = delay + "s";
+    return el;
+  });
+  root.classList.add("waiting", "lock");
+
+  const size = Math.min(innerWidth * .74, innerHeight * .5, 340);
+  const layer = document.createElement("div");
+  layer.className = "intro";
+  layer.innerHTML = '<div class="veil"></div><div class="halo"></div><div class="big"></div>';
+  const big = layer.querySelector(".big"), halo = layer.querySelector(".halo");
+  [big, halo].forEach(el => Object.assign(el.style, { width: size + "px", height: size + "px", margin: -size / 2 + "px 0 0 " + -size / 2 + "px" }));
+  big.style.fontSize = size * .3 + "px";
+  big.textContent = avatar.textContent;
+  document.body.append(layer);
+
+  let left = false;
+  function leave(){
+    if (left) return;
+    left = true;
+    const to = avatar.getBoundingClientRect();
+    big.style.animation = "none";
+    layer.classList.add("leave");
+    Object.assign(big.style, { left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px",
+      margin: "0", borderWidth: "5px", borderRadius: "30px", fontSize: "30px", boxShadow: "0 14px 32px rgba(55,98,228,.16)" });
+    setTimeout(() => {
+      root.classList.remove("waiting", "lock");
+      layer.remove();
+      done();
+      setTimeout(() => steps.forEach(el => { el.style.transitionDelay = ""; el.classList.remove("step"); }), 3200);
+    }, 460);
+  }
+  layer.onclick = leave;            // tap to skip
+
+  // wait for the photo (at most 1.5 seconds), hold it, then zoom out
+  let started = false;
+  const hold = () => { if (!started){ started = true; setTimeout(leave, 850); } };
+  if (F.profileImage && P.profileImage){
+    const img = new Image();
+    img.alt = "";
+    img.onload = () => { big.append(img); hold(); };
+    img.onerror = hold;
+    img.src = P.profileImage;
+    setTimeout(hold, 1500);
+  } else hold();
 }
 
 /* ---- build the page ---- */
@@ -536,8 +631,21 @@ if (F.socialLinks){
 
 $("linksBox").hidden = !$("links").childElementCount;
 $("socialBox").hidden = !$("social").childElementCount;
-if (F.openingAnimations) openingAnimation();
-if (F.callerAnimation) callerAnimation();
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const zoom = F.introZoom && !calm;
+if (F.backgroundArt) backdrop();
+if (F.callerAnimation && !zoom) callerAnimation(0);
+if (zoom){
+  let startCaller = () => {};
+  if (F.callerAnimation){
+    // keep the space for the person so the page does not jump
+    const space = document.createElement("div");
+    space.className = "caller";
+    $("actions").before(space);
+    startCaller = () => { space.remove(); callerAnimation(1200); };
+  }
+  introZoom(startCaller);
+}
 if (F.qrCode){ $("qrBox").hidden = false; $("qrButton").onclick = showQr; }
 </script>
 </body>
