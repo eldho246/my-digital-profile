@@ -326,7 +326,7 @@ if (F.companyLogo && P.companyLogo) loadImage(P.companyLogo, P.company + " logo"
 const wa = "https://wa.me/" + P.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(P.whatsappMessage);
 const maps = P.googleMapsUrl ? fixUrl(P.googleMapsUrl) : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(P.location);
 
-if (F.call && P.phone) addButton("actions", "Phone", { href: "tel:" + P.phone, icon: "call", cls: "primary" });
+if (F.call && P.phone) addButton("actions", "Call Me", { href: "tel:" + P.phone, icon: "call", cls: "primary" });
 if (F.whatsapp && P.whatsapp) addButton("actions", "WhatsApp", { href: wa, icon: "chat", cls: "soft" });
 if (F.saveContact) addButton("actions", "Save Contact", { onClick: saveContact, icon: "save" });
 if (F.email && P.email) addButton("actions", "Email Me", { href: "mailto:" + P.email, icon: "mail" });
