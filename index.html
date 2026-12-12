@@ -80,6 +80,53 @@
   .rise{animation:rise .55s ease both}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pulse{50%{opacity:.4}}
+  /* ---- scroll animations ---- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  .draw path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease .25s}
+  .in .draw path,.draw.in path{stroke-dashoffset:0}
+  .hub{display:block;width:100%;height:auto;margin:10px 0 16px;color:var(--accent)}
+  .hub text{fill:var(--muted);font-size:11px;font-weight:700}
+  .hub .flow{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-dasharray:.02 .98;opacity:0}
+  .hub.in .flow{opacity:1;animation:flow 2.4s linear 1.6s infinite}
+  @keyframes flow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .service{display:flex;align-items:flex-start;gap:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .tags i{font-style:normal;font-size:11px;font-weight:700;color:var(--accent-dark);background:#eff6ff;border-radius:20px;padding:4px 9px}
+  .service .art{width:46px;height:46px;border-radius:14px;background:#eff6ff;color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+  .service .art svg{width:28px;height:28px}
+  /* ---- the person who comes to make a call ---- */
+  .caller{position:relative;height:76px;margin:14px -18px 0;overflow:hidden;pointer-events:none}
+  .caller + .grid{margin-top:0}
+  .caller .spot{position:absolute;bottom:-3px;left:100%;width:60px;height:72px;transition:left 2.4s linear;color:var(--text)}
+  .caller.go .spot{left:calc(25% - 21px)}
+  .caller svg{display:block;width:60px;height:72px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .caller .phone{fill:var(--accent);stroke:var(--accent)}
+  .caller .leg{transform-origin:30px 46px}
+  .caller .upper{transform-origin:30px 46px;transition:transform .35s}
+  .caller.walk .leg,.caller.walk .swing{animation:step .6s ease-in-out infinite alternate}
+  .caller.walk .two{animation-direction:alternate-reverse}
+  .caller .swing{transform-origin:30px 29px}
+  .caller .reach,.caller .hold,.caller.pick .swing,.caller.talk .swing,.caller.talk .floor{display:none}
+  .caller.pick .upper{transform:rotate(-40deg)}
+  .caller.pick .reach,.caller.talk .hold{display:inline}
+  .caller .wave{stroke:var(--accent);animation:ring 1.2s ease-in-out infinite}
+  .caller .wave.two{animation-delay:.3s}
+  .btn.ringing{animation:pulseRing 1.2s ease-out 3}
+  @keyframes step{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+  @keyframes ring{0%,100%{opacity:.15}50%{opacity:1}}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(55,98,228,.55)}100%{box-shadow:0 0 0 14px rgba(55,98,228,0)}}
+
+  /* ---- opening animations ---- */
+  .word{display:inline-block;animation:word .7s cubic-bezier(.2,.8,.2,1) both}
+  .animate .role{animation:word .7s ease .75s both}
+  .animate .company{animation:spread .9s ease 1s both}
+  .company::after{content:"";display:block;width:56px;height:2px;margin:8px auto 0;border-radius:2px;background:var(--accent)}
+  .animate .company::after{animation:grow .7s ease 1.6s both}
+  @keyframes word{from{opacity:0;transform:translateY(16px)}}
+  @keyframes spread{from{opacity:0;letter-spacing:7px}}
+  @keyframes grow{from{width:0}}
+  @media (prefers-reduced-motion:reduce){.hub .flow{display:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -109,6 +156,7 @@
 
   <section class="card rise" id="servicesBox" style="animation-delay:.22s" hidden>
     <h2>Services</h2>
+    <div id="hub"></div>
     <div class="list" id="services"></div>
   </section>
 
@@ -145,7 +193,7 @@ const PROFILE = {
   name:        "Eldho Kuriakose",
   designation: "AI Growth Partner",
   company:     "Mitz AI Minds",
-  badge:       "Mitz",                    // letters in the top-left square
+  badge:       "MK",                    // letters in the top-left square
   bio:         "Helping businesses grow through AI, automation and intelligent digital strategies.",
 
   phone:       "+917012142316",
@@ -159,7 +207,7 @@ const PROFILE = {
   profileImage: "assets/eldho-profile.jpg",
   companyLogo:  "assets/mitz-ai-minds-logo.png",
 
-  website:     "https://eldho.odoo.com/",
+  website:     "",
   linktree:    "",
   portfolio:   "",
   companyProfile: "",                   // link to company profile page or PDF
@@ -168,7 +216,7 @@ const PROFILE = {
   meetingBooking: "",                   // e.g. your Calendly link
 
   linkedin:    "https://www.linkedin.com/in/eldhokuriakose246/",
-  instagram:   "ttps://www.instagram.com/eldokuriakos/",
+  instagram:   "",
   facebook:    "",
   youtube:     "",                      // your YouTube channel
   x:           "",
@@ -177,9 +225,18 @@ const PROFILE = {
 
 /* Your services. Change, add or remove lines. */
 const SERVICES = [
-  { title: "Digital Marketing",      text: "Performance Marketing, Experience in social media and paid campaigns." },
-  { title: "AI Automations & Solutions",      text: "Practical AI to help your business grow and save repetative tasks." },
-  { title: "Digital Strategy",  text: "A clear plan for digital growth." }
+  { icon: "chart",  title: "Growth Marketing",
+    text: "Data-led campaigns that bring leads and grow your business.",
+    tags: ["Lead generation", "Funnels", "SEO"] },
+  { icon: "auto",   title: "AI Consultation & Automation",
+    text: "Find where AI can help, then automate the repetitive work.",
+    tags: ["AI roadmap", "Workflows", "Chatbots"] },
+  { icon: "social", title: "Social Media Management",
+    text: "Consistent content that builds your brand and audience.",
+    tags: ["Content", "Scheduling", "Engagement"] },
+  { icon: "mega",   title: "Advertising",
+    text: "Targeted paid campaigns, tracked and improved over time.",
+    tags: ["Google Ads", "Meta Ads", "Reporting"] }
 ];
 
 /* =========================================================
@@ -208,7 +265,10 @@ const FEATURES = {
   downloadPdfProfile: true,
   shareProfile: true,
   qrCode: true,
-  meetingBooking: true
+  meetingBooking: true,
+  serviceAnimations: true,
+  openingAnimations: true,
+  callerAnimation: true
 };
 
 /* =========================================================
@@ -307,6 +367,79 @@ function loadImage(src, alt, onOk){
   img.src = src;          // if the file is missing, the fallback stays
 }
 
+/* ---- line art for the scroll animations ---- */
+const ART = {
+  ai:     "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4",
+  auto:   "M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5",
+  chart:  "M4 4v16h16M7 15l4-4 3 3 6-7M15 7h5v5",
+  social: "M6 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M18 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6M18 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6M8.700 10.700l6.600-3.400M8.700 13.300l6.600 3.400",
+  mega:   "M3 10v4h4l10 5V5L7 10H3M7 14l1 6h3l-1-4M20 9a4 4 0 0 1 0 6",
+  bot:    "M5 8h14v11H5zM12 8V4M10 4h4M9 12v1M15 12v1M9 16h6M2 12v3M22 12v3"
+};
+const line = d => '<path pathLength="1" d="' + d + '"/>';
+
+// The infographic: AI in the middle, connected to four tools
+function hubArt(){
+  const nodes = [[55,42,"chart","Growth marketing"],[265,42,"auto","AI automation"],[55,168,"social","Social media"],[265,168,"mega","Advertising"]];
+  let links = "", items = "";
+  nodes.forEach(([x, y, art, label]) => {
+    const d = "M160 105L" + x + " " + y;
+    links += line(d) + '<path class="flow" pathLength="1" d="' + d + '"/>';
+    items += '<path pathLength="1" style="fill:#fff" d="M' + (x-24) + ' ' + y + 'a24 24 0 1 0 48 0a24 24 0 1 0-48 0"/>' +
+             '<g transform="translate(' + (x-12) + ' ' + (y-12) + ')">' + line(ART[art]) + '</g>' +
+             '<text x="' + x + '" y="' + (y+40) + '" text-anchor="middle">' + label + '</text>';
+  });
+  return '<svg class="hub draw" viewBox="0 0 320 215" role="img" aria-label="AI connected to growth marketing, AI automation, social media and advertising">' +
+    links + items +
+    '<path pathLength="1" style="fill:#eff6ff" d="M126 105a34 34 0 1 0 68 0a34 34 0 1 0-68 0"/>' +
+    '<g transform="translate(142 87) scale(1.500)">' + line(ART.ai) + '</g></svg>';
+}
+
+// Starts each animation when you scroll to it
+function animateOnScroll(elements){
+  if (!("IntersectionObserver" in window)){ elements.forEach(e => e.classList.add("in")); return; }
+  const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting){ entry.target.classList.add("in"); watcher.unobserve(entry.target); }
+  }), { threshold: .35 });
+  elements.forEach(e => watcher.observe(e));
+}
+
+function openingAnimation(){
+  document.querySelector(".hero").classList.add("animate");
+  const words = PROFILE.name.split(" ").map((word, i) => {
+    const span = document.createElement("span");
+    span.className = "word"; span.textContent = word;
+    span.style.animationDelay = (.35 + i * .18) + "s";
+    return span;
+  });
+  $("name").replaceChildren(...words.flatMap((w, i) => i ? [" ", w] : [w]));
+}
+
+// A line art person walks in, picks up a phone and calls
+function callerAnimation(){
+  const button = $("actions").querySelector(".btn.primary");
+  if (!F.call || !PROFILE.phone || !button) return;
+  const box = document.createElement("div");
+  box.className = "caller";
+  box.setAttribute("aria-hidden", "true");
+  box.innerHTML = '<div class="spot"><svg viewBox="0 0 60 72">' +
+    '<path class="leg" d="M30 46v22h-6"/><path class="leg two" d="M30 46v22h-6"/>' +
+    '<g class="upper"><path d="M30 23v23M30 5a9 9 0 1 0 0 18a9 9 0 1 0 0-18"/>' +
+      '<path class="swing two" d="M30 29v17"/>' +
+      '<g class="hold"><path d="M30 29L17 37L18 21"/><rect class="phone" x="15" y="8" width="5" height="13" rx="2"/>' +
+      '<path class="wave" d="M10 9q-4 5 0 10"/><path class="wave two" d="M4 5q-7 9 0 18"/></g></g>' +
+    '<path class="reach" d="M19 33L8 62"/>' +
+    '<g class="floor"><rect class="phone" x="1" y="63" width="13" height="5" rx="2"/></g></svg></div>';
+  $("actions").before(box);
+
+  const finish = () => { box.className = "caller go talk"; button.classList.add("ringing"); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+
+  setTimeout(() => box.classList.add("go", "walk"), 900);                        // walk in
+  setTimeout(() => { box.classList.remove("walk"); box.classList.add("pick"); }, 3300);  // bend down
+  setTimeout(() => { box.classList.remove("pick"); finish(); }, 4000);          // call
+}
+
 /* ---- build the page ---- */
 const P = PROFILE, F = FEATURES;
 
@@ -326,7 +459,7 @@ if (F.companyLogo && P.companyLogo) loadImage(P.companyLogo, P.company + " logo"
 const wa = "https://wa.me/" + P.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(P.whatsappMessage);
 const maps = P.googleMapsUrl ? fixUrl(P.googleMapsUrl) : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(P.location);
 
-if (F.call && P.phone) addButton("actions", "Call Me", { href: "tel:" + P.phone, icon: "call", cls: "primary" });
+if (F.call && P.phone) addButton("actions", "Call", { href: "tel:" + P.phone, icon: "call", cls: "primary" });
 if (F.whatsapp && P.whatsapp) addButton("actions", "WhatsApp", { href: wa, icon: "chat", cls: "soft" });
 if (F.saveContact) addButton("actions", "Save Contact", { onClick: saveContact, icon: "save" });
 if (F.email && P.email) addButton("actions", "Email Me", { href: "mailto:" + P.email, icon: "mail" });
@@ -361,9 +494,34 @@ if (F.services && SERVICES.length){
   SERVICES.forEach(s => {
     const d = document.createElement("div"), b = document.createElement("b"), t = document.createElement("span");
     d.className = "service"; b.textContent = s.title; t.textContent = s.text;
-    d.append(b, t); $("services").append(d);
+    const words = document.createElement("div");
+    words.append(b, t);
+    if (s.tags && s.tags.length){
+      const tags = document.createElement("div");
+      tags.className = "tags";
+      s.tags.forEach(name => {
+        const tag = document.createElement("i");
+        tag.textContent = name; tags.append(tag);
+      });
+      words.append(tags);
+    }
+    if (ART[s.icon]){
+      const art = document.createElement("span");
+      art.className = "art";
+      art.innerHTML = '<svg class="draw" viewBox="0 0 24 24" aria-hidden="true">' + line(ART[s.icon]) + '</svg>';
+      d.append(art);
+    }
+    d.append(words); $("services").append(d);
   });
   $("servicesBox").hidden = false;
+  if (F.serviceAnimations){
+    $("hub").innerHTML = hubArt();
+    const items = [$("hub").firstChild, ...$("services").children];
+    items.slice(1).forEach(e => e.classList.add("reveal"));
+    animateOnScroll(items);
+  } else {
+    $("services").querySelectorAll(".draw").forEach(e => e.classList.add("in"));
+  }
 }
 
 if (F.socialLinks){
@@ -378,6 +536,8 @@ if (F.socialLinks){
 
 $("linksBox").hidden = !$("links").childElementCount;
 $("socialBox").hidden = !$("social").childElementCount;
+if (F.openingAnimations) openingAnimation();
+if (F.callerAnimation) callerAnimation();
 if (F.qrCode){ $("qrBox").hidden = false; $("qrButton").onclick = showQr; }
 </script>
 </body>
