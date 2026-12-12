@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Eldho Kuriakose | AI Growth Partner</title>
+<meta name="description" content="Digital business card of Eldho Kuriakose, AI Growth Partner at Mitz AI Minds.">
+<meta property="og:title" content="Eldho Kuriakose | AI Growth Partner">
+<meta property="og:description" content="Mitz AI Minds - tap to call, message or save my contact.">
+
+<style>
+  :root{--text:#1a212c;--muted:#6b7482;--accent:#3762e4;--accent-dark:#2a4fd0;--line:#e7eaf0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(225deg,#eaf0fc,#f7f8fa 35%,#f4f5f7) fixed;
+    color:var(--text);line-height:1.5;-webkit-tap-highlight-color:transparent;
+  }
+  main{max-width:500px;margin:0 auto;padding:20px 16px calc(28px + env(safe-area-inset-bottom))}
+  [hidden]{display:none!important}
+
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:13px;font-weight:700}
+  .badge{width:32px;height:32px;border-radius:9px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+  .badge img{width:100%;height:100%;object-fit:contain;background:#fff}
+  .brand{letter-spacing:2px;text-transform:uppercase}
+  .status{margin-left:auto;display:flex;align-items:center;gap:7px;color:#3d8160;font-size:11px;white-space:nowrap}
+  .status i{width:7px;height:7px;border-radius:50%;background:#54c26b;animation:pulse 2s infinite}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 34px rgba(30,45,80,.07);padding:22px;margin-bottom:16px}
+  .hero{text-align:center;padding:30px 18px 20px}
+  .avatar{
+    width:104px;height:104px;border-radius:30px;margin:0 auto 22px;position:relative;overflow:hidden;
+    border:5px solid #fff;background:linear-gradient(135deg,#f0f5ff,#dce8fd);color:var(--accent-dark);
+    display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;
+    box-shadow:0 14px 32px rgba(55,98,228,.16);
+  }
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2.5px}
+  h1{font-size:clamp(27px,8.4vw,34px);font-weight:800;letter-spacing:-1.2px;margin-top:8px;line-height:1.2}
+  .role{color:#566170;font-weight:600;font-size:16px;margin-top:8px}
+  .company{font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+  .bio{color:var(--muted);font-size:14px;line-height:1.75;margin:18px auto 0;max-width:340px}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:10px;
+    border-radius:15px;border:1px solid var(--line);background:#fff;color:var(--text);
+    font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;
+    text-decoration:none;text-align:center;cursor:pointer;transition:transform .15s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 10px 22px rgba(55,98,228,.26)}
+  .btn.soft{background:#eff6ff;border-color:#dbe8fd;color:var(--accent-dark)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .grid .btn:last-child:nth-child(odd){grid-column:1/-1}
+
+  h2{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#3b4552;margin-bottom:6px}
+  .row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #eef0f4;color:inherit;text-decoration:none}
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row .ico{width:42px;height:42px;border-radius:13px;background:#f5f6fa;color:#465264;display:flex;align-items:center;justify-content:center;flex:none}
+  .row svg{width:19px;height:19px}
+  .row small{display:block;color:#8a929e;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+  .row b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+  .row span.txt{flex:1;min-width:0}
+  .row em{font-style:normal;color:#9aa2ae;font-size:20px}
+
+  .list{display:grid;gap:10px;margin-top:10px}
+  .service{border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+  .service b{display:block;font-size:14px}
+  .service span{color:var(--muted);font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .chips a{padding:9px 16px;border-radius:30px;background:#eff6ff;color:var(--accent-dark);font-weight:700;font-size:13px;text-decoration:none}
+  #qr{display:none;justify-content:center;margin-top:14px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  #qr.open{display:flex}
+  .extra{display:grid;gap:10px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s}
+  #toast.show{opacity:1}
+  .rise{animation:rise .55s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes pulse{50%{opacity:.4}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="top rise">
+    <div class="badge" id="badge"></div>
+    <div class="brand" id="brand"></div>
+    <div class="status"><i></i>DIGITAL PROFILE</div>
+  </div>
+
+  <header class="card hero rise" style="animation-delay:.08s">
+    <div class="avatar" id="avatar"></div>
+    <div class="eyebrow">PROFESSIONAL PROFILE</div>
+    <h1 id="name">Eldho Kuriakose</h1>
+    <div class="role" id="designation">AI Growth Partner</div>
+    <div class="company" id="company"></div>
+    <p class="bio" id="bio"></p>
+    <div class="grid" id="actions"></div>
+  </header>
+
+  <section class="card rise" id="contactBox" style="animation-delay:.16s" hidden>
+    <h2>Get in touch</h2>
+    <div id="contacts"></div>
+  </section>
+
+  <section class="card rise" id="servicesBox" style="animation-delay:.22s" hidden>
+    <h2>Services</h2>
+    <div class="list" id="services"></div>
+  </section>
+
+  <section class="card rise" id="linksBox" style="animation-delay:.28s" hidden>
+    <h2>Links</h2>
+    <div class="list" id="links"></div>
+  </section>
+
+  <section class="card rise" id="socialBox" style="animation-delay:.34s" hidden>
+    <h2>Connect with me</h2>
+    <div class="chips" id="social"></div>
+  </section>
+
+  <div class="extra rise" style="animation-delay:.4s">
+    <div id="shareBox"></div>
+    <div id="qrBox" hidden>
+      <button class="btn" id="qrButton" type="button">Show my QR code</button>
+      <div id="qr"></div>
+    </div>
+  </div>
+
+  <footer id="footer"></footer>
+</main>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   1. YOUR DETAILS  -  EDIT HERE
+   Type between the quotes "". Keep the comma at the end.
+   An empty "" means that button stays hidden.
+   ========================================================= */
+const PROFILE = {
+  name:        "Eldho Kuriakose",
+  designation: "AI Growth Partner",
+  company:     "Mitz AI Minds",
+  badge:       "MK",                    // letters in the top-left square
+  bio:         "Helping businesses grow through AI, automation and intelligent digital strategies.",
+
+  phone:       "+917012142316",
+  whatsapp:    "917012142316",          // country code + number, no + or spaces
+  whatsappMessage: "Hi Eldho, I got your contact from your digital card.",
+  email:       "eldho246@gmail.com",
+
+  location:    "Kerala, India",
+  googleMapsUrl: "",                    // paste your Google Maps share link (optional)
+
+  profileImage: "assets/eldho-profile.jpg",
+  companyLogo:  "assets/mitz-ai-minds-logo.png",
+
+  website:     "",
+  linktree:    "",
+  portfolio:   "",
+  companyProfile: "",                   // link to company profile page or PDF
+  youtubeVideo:   "",                   // link to your intro video
+  pdfProfile:  "",                      // e.g. "assets/profile.pdf"
+  meetingBooking: "",                   // e.g. your Calendly link
+
+  linkedin:    "https://www.linkedin.com/in/eldhokuriakose246/",
+  instagram:   "",
+  facebook:    "",
+  youtube:     "",                      // your YouTube channel
+  x:           "",
+  tiktok:      ""
+};
+
+/* Your services. Change, add or remove lines. */
+const SERVICES = [
+  { title: "AI Solutions",      text: "Practical AI to help your business grow." },
+  { title: "Automation",        text: "Save time on repetitive work." },
+  { title: "Digital Strategy",  text: "A clear plan for digital growth." }
+];
+
+/* =========================================================
+   2. ON / OFF SWITCHES
+   true = show,  false = hide
+   ========================================================= */
+const FEATURES = {
+  call: true,
+  whatsapp: true,
+  saveContact: true,
+  email: true,
+  googleMaps: true,
+
+  profileImage: true,
+  companyLogo: true,
+
+  website: true,
+  socialLinks: true,
+  linktree: true,
+
+  services: true,
+  portfolio: true,
+  companyProfile: true,
+  youtube: true,
+
+  downloadPdfProfile: true,
+  shareProfile: true,
+  qrCode: true,
+  meetingBooking: true
+};
+
+/* =========================================================
+   3. WEBSITE CODE  -  no need to edit below this line
+   ========================================================= */
+const $ = id => document.getElementById(id);
+
+const ICONS = {
+  call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  chat:'<path d="M21 12a9 9 0 0 1-13.5 7.800L3 21l1.200-4.500A9 9 0 1 1 21 12"/>',
+  save:'<path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21a7 7 0 0 1 14 0M19 8v6m-3-3h6"/>',
+  mail:'<path d="M3 5h18v14H3zM3 6l9 7 9-7"/>',
+  pin:'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zm0-9a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5"/>',
+  share:'<path d="M12 15V3m0 0L7 8m5-5 5 5M5 13v8h14v-8"/>',
+  calendar:'<path d="M4 6h16v15H4zM4 11h16M8 3v5m8-5v5"/>'
+};
+const icon = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
+
+// adds https:// if you forgot it
+const fixUrl = u => /^(https?:|assets\/)/i.test(u) ? u : "https://" + u;
+
+function addButton(parent, label, opts){
+  const el = document.createElement(opts.onClick ? "button" : "a");
+  el.className = "btn " + (opts.cls || "");
+  if (opts.icon) el.innerHTML = icon(opts.icon);
+  el.append(label);
+  if (opts.onClick){ el.type = "button"; el.onclick = opts.onClick; }
+  else {
+    el.href = opts.href;
+    if (/^(https?:|assets\/)/.test(opts.href)){ el.target = "_blank"; el.rel = "noopener"; }
+  }
+  $(parent).append(el);
+}
+
+function toast(msg){
+  $("toast").textContent = msg;
+  $("toast").classList.add("show");
+  setTimeout(() => $("toast").classList.remove("show"), 2200);
+}
+
+function saveContact(){
+  const clean = s => String(s).replace(/([\\;,])/g, "\\$1");
+  const parts = PROFILE.name.trim().split(" ");
+  const last = parts.length > 1 ? parts.pop() : "";
+  const lines = [
+    "BEGIN:VCARD", "VERSION:3.0",
+    "N:" + clean(last) + ";" + clean(parts.join(" ")) + ";;;",
+    "FN:" + clean(PROFILE.name),
+    "ORG:" + clean(PROFILE.company),
+    "TITLE:" + clean(PROFILE.designation),
+    PROFILE.phone && "TEL;TYPE=CELL:" + PROFILE.phone,
+    PROFILE.email && "EMAIL:" + PROFILE.email,
+    PROFILE.website && "URL:" + fixUrl(PROFILE.website),
+    PROFILE.linkedin && "URL:" + fixUrl(PROFILE.linkedin),
+    PROFILE.location && "ADR;TYPE=WORK:;;" + clean(PROFILE.location) + ";;;;",
+    "NOTE:" + clean(PROFILE.bio),
+    "END:VCARD"
+  ].filter(Boolean).join("\r\n");
+  const url = URL.createObjectURL(new Blob([lines], {type:"text/vcard;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = PROFILE.name.replace(/\s+/g, "-") + ".vcf";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+async function shareProfile(){
+  const data = { title: PROFILE.name, text: PROFILE.designation + ", " + PROFILE.company, url: location.href };
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(location.href); toast("Link copied"); }
+  } catch (e) {
+    if (e.name !== "AbortError") toast("Copy the link from the address bar");
+  }
+}
+
+// The QR tool is downloaded only when someone taps the button, so the page stays fast
+function showQr(){
+  const box = $("qr");
+  if (box.classList.contains("open")){ box.classList.remove("open"); return; }
+  box.classList.add("open");
+  if (box.childElementCount) return;
+  const draw = () => { if (!box.childElementCount) new QRCode(box, { text: location.href, width: 200, height: 200 }); };
+  if (window.QRCode) return draw();
+  const s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+  s.onload = draw;
+  s.onerror = () => { s.remove(); box.classList.remove("open"); toast("No internet. Try again."); };
+  document.head.append(s);
+}
+
+function loadImage(src, alt, onOk){
+  const img = new Image();
+  img.alt = alt;
+  img.onload = () => onOk(img);
+  img.src = src;          // if the file is missing, the fallback stays
+}
+
+/* ---- build the page ---- */
+const P = PROFILE, F = FEATURES;
+
+document.title = P.name + " | " + P.designation;
+$("name").textContent = P.name;
+$("designation").textContent = P.designation;
+$("bio").textContent = P.bio;
+$("footer").textContent = "© " + new Date().getFullYear() + " " + P.company;
+
+$("avatar").textContent = P.name.split(" ").map(w => w[0]).join("").slice(0, 2);
+if (F.profileImage && P.profileImage) loadImage(P.profileImage, P.name, img => $("avatar").append(img));
+
+$("brand").textContent = $("company").textContent = P.company;
+$("badge").textContent = P.badge;
+if (F.companyLogo && P.companyLogo) loadImage(P.companyLogo, P.company + " logo", img => $("badge").replaceChildren(img));
+
+const wa = "https://wa.me/" + P.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(P.whatsappMessage);
+const maps = P.googleMapsUrl ? fixUrl(P.googleMapsUrl) : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(P.location);
+
+if (F.call && P.phone) addButton("actions", "Call Me", { href: "tel:" + P.phone, icon: "call", cls: "primary" });
+if (F.whatsapp && P.whatsapp) addButton("actions", "WhatsApp", { href: wa, icon: "chat", cls: "soft" });
+if (F.saveContact) addButton("actions", "Save Contact", { onClick: saveContact, icon: "save" });
+if (F.email && P.email) addButton("actions", "Email Me", { href: "mailto:" + P.email, icon: "mail" });
+if (F.meetingBooking && P.meetingBooking) addButton("actions", "Book a Meeting", { href: fixUrl(P.meetingBooking), icon: "calendar" });
+if (F.shareProfile) addButton("shareBox", "Share my profile", { onClick: shareProfile, icon: "share" });
+
+function addRow(iconName, label, value, href){
+  const a = document.createElement("a");
+  a.className = "row"; a.href = href;
+  if (href.startsWith("http")){ a.target = "_blank"; a.rel = "noopener"; }
+  a.innerHTML = '<span class="ico">' + icon(iconName) + '</span><span class="txt"><small></small><b></b></span><em>\u203a</em>';
+  a.querySelector("small").textContent = label;
+  a.querySelector("b").textContent = value;
+  $("contacts").append(a);
+}
+if (F.call && P.phone) addRow("call", "Phone", P.phone.replace(/^\+91(\d{5})(\d{5})$/, "+91 $1 $2"), "tel:" + P.phone);
+if (F.email && P.email) addRow("mail", "Email", P.email, "mailto:" + P.email);
+if (F.googleMaps && (P.location || P.googleMapsUrl)) addRow("pin", "Location", P.location || "Open map", maps);
+$("contactBox").hidden = !$("contacts").childElementCount;
+
+[["website", "Visit my website", "website"],
+ ["linktree", "All my links (Linktree)", "linktree"],
+ ["portfolio", "View portfolio", "portfolio"],
+ ["companyProfile", "Company profile", "companyProfile"],
+ ["youtube", "Watch my video", "youtubeVideo"],
+ ["downloadPdfProfile", "Download PDF profile", "pdfProfile"]
+].forEach(([feature, label, key]) => {
+  if (F[feature] && P[key]) addButton("links", label, { href: fixUrl(P[key]) });
+});
+
+if (F.services && SERVICES.length){
+  SERVICES.forEach(s => {
+    const d = document.createElement("div"), b = document.createElement("b"), t = document.createElement("span");
+    d.className = "service"; b.textContent = s.title; t.textContent = s.text;
+    d.append(b, t); $("services").append(d);
+  });
+  $("servicesBox").hidden = false;
+}
+
+if (F.socialLinks){
+  [["LinkedIn","linkedin"],["Instagram","instagram"],["Facebook","facebook"],["YouTube","youtube"],["X","x"],["TikTok","tiktok"]]
+  .forEach(([label, key]) => {
+    if (!P[key]) return;
+    const a = document.createElement("a");
+    a.textContent = label; a.href = fixUrl(P[key]); a.target = "_blank"; a.rel = "noopener";
+    $("social").append(a);
+  });
+}
+
+$("linksBox").hidden = !$("links").childElementCount;
+$("socialBox").hidden = !$("social").childElementCount;
+if (F.qrCode){ $("qrBox").hidden = false; $("qrButton").onclick = showQr; }
+</script>
+</body>
+</html>
